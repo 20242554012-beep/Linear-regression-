@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly, detailed guide to simple and multiple linear regression, with equations, diagrams, Python code and examples.">
+  <meta name="theme-color" content="#101827">
+  <title>Linear Regression | Data Science Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Linear Regression Learning Hub — responsive styles */
+:root{--ink:#e8edf7;--muted:#a4afc2;--bg:#0b1220;--panel:#111c2d;--panel2:#162338;--line:#26354a;--mint:#7cdbb1;--blue:#9db7ff;--accent:#9db7ff;--font:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.75}a{color:inherit}.site-header{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(148,163,184,.15);background:rgba(11,18,32,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:13px;letter-spacing:.02em}.brand b{color:var(--muted);font-weight:500}.brand-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:var(--mint);color:#10251e;font:700 13px var(--display)}.main-nav{display:flex;gap:29px}.main-nav a,.text-link{font-size:12px;color:#bac5d5;text-decoration:none}.main-nav a:hover,.text-link:hover{color:var(--mint)}.header-cta{font-size:12px;text-decoration:none;border:1px solid #40516b;padding:9px 14px;border-radius:7px}.header-cta span{color:var(--mint);margin-left:8px}.menu-toggle{display:none;background:none;color:white;border:0;font-size:24px}
+.hero{min-height:570px;padding:88px clamp(22px,9vw,140px) 48px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 50%,#1b2d43 0,transparent 48%),linear-gradient(120deg,#0b1220,#101c2d)}.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to right,transparent,black)}.hero-content,.hero-visual{position:relative;z-index:1}.eyebrow,.section-number,.card-kicker,.equation-label,.side-kicker,.type-index{font-size:10px;letter-spacing:.15em;font-weight:700;color:var(--mint)}.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow-dot,.live-dot{width:7px;height:7px;background:var(--mint);border-radius:50%;display:inline-block;box-shadow:0 0 12px var(--mint)}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(42px,5.6vw,72px)/1.06 var(--display);letter-spacing:-.055em;margin:22px 0}.hero h1 span{color:var(--mint)}.hero-lead{max-width:490px;color:#aebbd0;font-size:16px;line-height:1.8}.hero-actions{display:flex;align-items:center;gap:25px;margin-top:31px}.btn{display:inline-flex;align-items:center;gap:17px;text-decoration:none;border-radius:7px;padding:12px 17px;font-weight:700;font-size:12px}.btn-primary{background:var(--mint);color:#0b2018}.btn-primary:hover{background:#a4ebcb}.text-link span{color:var(--mint);margin-left:5px}.hero-meta{display:flex;gap:13px;align-items:center;color:#77869d;font-size:10px;margin-top:48px}.hero-meta i{width:3px;height:3px;background:#64748b;border-radius:50%}.hero-visual{padding:18px 18px 12px;background:rgba(16,29,46,.74);border:1px solid #33465d;border-radius:14px;box-shadow:0 25px 80px #0005}.visual-label{font-size:9px;letter-spacing:.13em;color:#c4d0df;display:flex;align-items:center;gap:9px}.visual-label small{margin-left:auto;color:#71839c;font-size:8px}.hero-visual svg{width:100%;margin-top:10px}.visual-caption{display:flex;justify-content:center;gap:23px;color:#8fa0b8;font-size:10px}.visual-caption span:last-child b{display:inline-block;width:13px;height:2px;background:var(--mint);vertical-align:middle;margin-right:5px}.hero-bottom{position:absolute;bottom:18px;left:clamp(22px,9vw,140px);right:clamp(22px,9vw,140px);display:flex;justify-content:space-between;color:#61728a;font-size:9px;letter-spacing:.14em}
+.page-layout{max-width:1240px;margin:auto;padding:74px 35px 100px;display:grid;grid-template-columns:220px minmax(0,790px);gap:80px}.sidebar-sticky{position:sticky;top:105px}.side-kicker{color:#71839c;margin-bottom:17px}.toc{display:grid;gap:4px;border-left:1px solid #29384d}.toc a{padding:8px 10px 8px 15px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:#708098;font-size:10px;display:flex;gap:13px;transition:.2s}.toc a span{color:#aab6c8}.toc a:hover,.toc a.active{border-left-color:var(--mint);color:var(--mint)}.toc a.active span{color:#e4edf8}.sidebar-note{margin-top:35px;background:#111e30;border:1px solid #25364b;border-radius:9px;padding:15px}.note-icon{color:var(--mint);font-size:18px}.sidebar-note b{display:block;font-size:11px;margin:5px 0}.sidebar-note p{font-size:10px;color:#8c9bb0;line-height:1.6;margin:0}.article{min-width:0}.content-section{padding:0 0 65px;margin:0 0 62px;border-bottom:1px solid #243247;scroll-margin-top:105px}.content-section:last-child{border:0;margin-bottom:0}.section-number{color:#71839c;margin-bottom:14px}h2{font:600 clamp(29px,3.4vw,39px)/1.2 var(--display);letter-spacing:-.04em;margin-bottom:22px}h3{font:600 19px/1.35 var(--display);letter-spacing:-.02em;margin:30px 0 11px}p{color:#aebbd0;margin-bottom:16px}.intro-copy{font-size:18px;line-height:1.7;color:#dbe5f3}.article strong{color:#e8edf7}.definition-card{display:flex;gap:19px;padding:22px;background:linear-gradient(110deg,#172b37,#172338);border:1px solid #315246;border-radius:10px;margin:27px 0}.definition-icon{flex:0 0 48px;height:48px;border-radius:9px;display:grid;place-items:center;background:#21483c;color:var(--mint);font:600 18px var(--display)}.definition-card p{margin:5px 0 0;color:#d3dfed}.card-kicker{font-size:9px}.term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.term-card{padding:17px;border:1px solid var(--line);border-radius:9px;background:#101b2b}.term-symbol{font:600 22px var(--display);color:var(--mint);display:block;margin-bottom:12px}.term-card b{font-size:12px}.term-card p{font-size:11px;line-height:1.6;margin:6px 0 0;color:#91a1b7}.objective-list{display:grid;gap:0;margin-top:24px}.objective-list>div{display:flex;gap:20px;padding:17px 0;border-bottom:1px solid #243247}.objective-list>div>span{font:600 13px var(--display);color:var(--mint);padding-top:2px}.objective-list b{font-size:13px}.objective-list p{font-size:12px;margin:3px 0 0}.callout{border-left:3px solid var(--mint);padding:15px 18px;background:#12251f;border-radius:0 8px 8px 0;margin:25px 0}.callout b{font-size:12px;color:var(--mint)}.callout p{font-size:12px;margin:4px 0 0;color:#b7c9c4}.equation-card{background:#142437;border:1px solid #2e465c;border-radius:10px;padding:23px;text-align:center;margin:23px 0}.equation-label{color:#8ea3bb}.equation{font:600 clamp(25px,4vw,36px) var(--display);color:var(--mint);padding:14px 0}.equation sub{font-size:.6em}.equation-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:11px 22px;color:#93a4ba;font-size:10px}.equation-legend b{color:#e7edf6}.equation-card-soft{background:#111c2c}.equation-card-soft p{font-size:11px;margin:0}.concept-split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.concept-split>div{border:1px solid var(--line);border-radius:8px;padding:16px}.concept-split h3{font-size:14px;margin:0 0 7px;color:var(--mint)}.concept-split p{font-size:11px;margin:0}.chart-card{background:#111c2c;border:1px solid #2b3c52;border-radius:11px;padding:20px;margin:28px 0}.chart-heading{display:flex;justify-content:space-between;align-items:center}.chart-heading h3{margin:4px 0 0}.chart-tag{font-size:8px;letter-spacing:.1em;border:1px solid #3a4b62;color:#8ea0b8;padding:5px 8px;border-radius:5px}.chart-card>p{font-size:11px;margin:10px 0}.chart-wrap canvas{width:100%;height:auto;display:block}.slider-row{display:flex;align-items:center;gap:15px;font-size:11px}.slider-row label{min-width:70px}.slider-row strong{color:var(--mint)}.slider-row input{flex:1;accent-color:var(--mint)}.small-button,.copy-button{border:1px solid #40516b;background:#1a2a40;color:#d8e3f2;border-radius:5px;padding:6px 10px;font:500 10px var(--font);cursor:pointer}.chart-footnote{font-size:9px!important;color:#71839c!important}.check-list{padding-left:19px;color:#aebbd0}.check-list li{padding:5px 0;font-size:12px}.muted{font-size:11px;color:#8292a8}.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.type-card{background:#111d2e;border:1px solid #2a3a50;border-radius:9px;padding:17px}.type-index{font-size:8px;color:#8ca1ba}.type-card h3{font-size:15px;margin:13px 0 8px}.type-card p{font-size:11px;line-height:1.65;min-height:76px}.mini-equation{font:600 13px var(--display);color:var(--mint);padding:10px 0;border-top:1px solid #2b3a50;border-bottom:1px solid #2b3a50;white-space:nowrap}.type-card small{display:block;font-size:9px;color:#8494aa;margin-top:10px}.workflow{display:flex;align-items:stretch;gap:8px;margin:22px 0}.workflow>div{flex:1;min-width:0;padding:12px 8px;background:#142237;border:1px solid #2c4058;border-radius:8px;display:flex;flex-direction:column}.workflow>div span{color:var(--mint);font:600 17px var(--display)}.workflow b{font-size:10px;margin:6px 0}.workflow small{font-size:9px;line-height:1.5;color:#8d9eb4}.workflow>i{align-self:center;color:var(--mint);font-style:normal}.application-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.application-card{background:#111d2e;border:1px solid #29394f;border-radius:9px;padding:18px}.application-card span{font-size:22px;color:var(--mint);display:block;margin-bottom:13px}.application-card b{font-size:12px}.application-card p{font-size:10px;line-height:1.65;margin:6px 0 0}.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pros-cons>div{border-radius:10px;padding:20px;border:1px solid var(--line);background:#111d2d}.pros h3{color:var(--mint)}.cons h3{color:#f0ad9e}.pros-cons h3{font-size:16px;margin:0 0 12px}.pros-cons h3 span{font-size:21px;margin-right:7px}.pros-cons ul{padding-left:17px;margin:0;color:#aebbd0}.pros-cons li{font-size:11px;padding:5px 0}.requirements{display:flex;align-items:center;gap:15px;padding:12px 15px;background:#142337;border:1px solid #2d4058;border-radius:8px;margin:20px 0}.requirements b{font-size:11px}.requirements code{color:var(--mint);font-size:11px;margin-left:auto}.code-window{border:1px solid #2b3d54;border-radius:10px;overflow:hidden;background:#09111d}.code-top{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:#17263a;border-bottom:1px solid #2b3d54}.code-top>div{display:flex;align-items:center;gap:6px}.code-top b{font-size:10px;color:#c5d1e0;margin-left:8px}.window-dot{width:7px;height:7px;background:#60758e;border-radius:50%}.code-window pre,.terminal pre{margin:0;padding:20px;overflow:auto;color:#c6d4e6;font:11px/1.8 'Consolas','SFMono-Regular',monospace;tab-size:4}.code-window code{font:inherit}.explanation-list{border-top:1px solid var(--line)}.explanation-list>div{display:grid;grid-template-columns:minmax(200px, .8fr) 1.2fr;gap:22px;padding:13px 0;border-bottom:1px solid #233247;align-items:start}.explanation-list code{font-size:10px;color:var(--mint);background:#142437;padding:6px 8px;border-radius:5px;overflow-wrap:anywhere}.explanation-list p{font-size:11px;margin:0}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.metric-grid>div{padding:15px;border:1px solid var(--line);border-radius:8px}.metric-grid b{display:block;color:var(--mint);font:600 18px var(--display)}.metric-grid strong{font-size:10px}.metric-grid p{font-size:10px;margin:5px 0 0}.data-table-wrap{overflow:auto;border:1px solid #2b3b51;border-radius:8px;margin:17px 0}.data-table-wrap table{border-collapse:collapse;width:100%;font-size:11px;text-align:left}.data-table-wrap th{background:#17283d;color:var(--mint);font-weight:600}.data-table-wrap td,.data-table-wrap th{padding:9px 14px;border-bottom:1px solid #26364b}.data-table-wrap tr:last-child td{border:0}.data-table-wrap tbody tr:nth-child(even){background:#101c2b}.terminal{border:1px solid #2b3b51;border-radius:9px;overflow:hidden;background:#080e17;margin:20px 0}.terminal-title{padding:10px 15px;background:#172338;color:#8fa0b8;font-size:9px;letter-spacing:.1em}.terminal-title span{display:inline-block;width:7px;height:7px;background:#667b94;border-radius:50%;margin-right:5px}.terminal pre{font-size:10px;color:#a8e6c9}.takeaway{padding:23px;border:1px solid #355849;background:linear-gradient(100deg,#142a25,#142337);border-radius:9px;margin:25px 0}.takeaway span{display:block;color:var(--mint);font-size:9px;letter-spacing:.15em;margin-bottom:8px}.takeaway b{font:600 20px var(--display)}.references{padding-left:20px}.references li{font-size:11px;color:#aebbd0;padding:7px 0}.references a{color:var(--mint);text-decoration:none}.references a:hover{text-decoration:underline}.end-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;background:#152338;border:1px solid #30435c;border-radius:10px;margin-top:35px}.end-card h3{margin:4px 0;font-size:19px}.end-card p{font-size:11px;margin:0}.end-card .btn{white-space:nowrap}.site-footer{border-top:1px solid #243247;padding:27px clamp(20px,6vw,80px);display:flex;align-items:center;justify-content:space-between;gap:20px}.site-footer p,.site-footer>a:last-child{font-size:10px;color:#8393a9;margin:0;text-decoration:none}.site-footer>a:last-child:hover{color:var(--mint)}
+@media(max-width:1000px){.page-layout{grid-template-columns:180px minmax(0,1fr);gap:38px;padding-left:25px;padding-right:25px}.hero{padding-left:7vw;padding-right:7vw}.hero-bottom{left:7vw;right:7vw}.main-nav{gap:15px}.main-nav a{font-size:11px}}
+@media(max-width:760px){.site-header{height:66px}.menu-toggle{display:block;order:3}.header-cta{margin-left:auto;margin-right:15px}.main-nav{display:none;position:absolute;top:65px;left:0;right:0;padding:14px 22px 20px;background:#101c2c;border-bottom:1px solid var(--line);flex-direction:column;gap:0}.main-nav.open{display:flex}.main-nav a{padding:10px 0;border-bottom:1px solid #243247}.hero{grid-template-columns:1fr;padding-top:65px;padding-bottom:65px}.hero-visual{max-width:590px;width:100%;margin:10px auto 0}.hero-meta{margin-top:30px}.hero-bottom{bottom:15px}.page-layout{display:block;padding:50px 22px 70px}.sidebar{display:none}.article{max-width:700px;margin:auto}.content-section{margin-bottom:48px;padding-bottom:48px}.workflow{flex-wrap:wrap}.workflow>div{flex:1 1 28%}.workflow>i{display:none}}
+@media(max-width:520px){.brand{font-size:11px}.header-cta{font-size:10px;padding:8px 10px}.hero{padding-left:22px;padding-right:22px}.hero h1{font-size:46px}.hero-lead{font-size:14px}.hero-actions{gap:15px;flex-wrap:wrap}.hero-meta{font-size:9px;gap:8px}.hero-bottom{left:22px;right:22px;font-size:8px}.term-grid,.type-grid,.application-grid{grid-template-columns:1fr 1fr}.term-card:last-child{grid-column:1/-1}.concept-split,.pros-cons{grid-template-columns:1fr}.type-card p{min-height:0}.workflow>div{flex-basis:42%}.equation-legend{gap:8px 13px}.chart-card{padding:13px}.chart-heading{align-items:flex-start}.chart-tag{font-size:7px}.requirements{flex-wrap:wrap;gap:8px}.requirements code{margin-left:0;order:3;width:100%}.explanation-list>div{grid-template-columns:1fr;gap:7px}.metric-grid{grid-template-columns:1fr}.end-card{align-items:flex-start;flex-direction:column}.site-footer{flex-wrap:wrap}.site-footer p{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Data Science Learning Hub home"><span class="brand-mark">DS</span><span>Data Science <b>Learning Hub</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#overview">Overview</a><a href="#concepts">Concepts</a><a href="#types">Types</a><a href="#python">Python</a><a href="#applications">Applications</a>
+    </nav>
+    <a class="header-cta" href="#python">Explore code <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> MACHINE LEARNING · SUPERVISED LEARNING</div>
+        <h1>Understand the story<br>behind <span>the line.</span></h1>
+        <p class="hero-lead">A complete, beginner-friendly guide to Linear Regression — from the core mathematics to a working Python model.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#overview">Start learning <span>↓</span></a><a class="text-link" href="#python">Jump to implementation <span>↗</span></a></div>
+        <div class="hero-meta"><span>TY B.Sc. Data Science</span><i></i><span>Study guide</span><i></i><span>~15 min read</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a fitted regression line">
+        <div class="visual-label"><span class="live-dot"></span> MODEL PREVIEW <small>ILLUSTRATIVE DATA</small></div>
+        <svg viewBox="0 0 520 340" role="img" aria-label="Scatter plot with a rising best-fit line">
+          <defs><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M 42 0 L 0 0 0 42" fill="none" stroke="#334155" stroke-width="1" opacity=".6"/></pattern></defs>
+          <rect x="35" y="18" width="450" height="280" fill="url(#grid)"/>
+          <path d="M55 25V285H480" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="M65 250 L465 55" stroke="#7cdbb1" stroke-width="3.5" stroke-linecap="round"/>
+          <g fill="#9db7ff" stroke="#101827" stroke-width="2">
+            <circle cx="93" cy="238" r="6"/><circle cx="128" cy="218" r="6"/><circle cx="154" cy="230" r="6"/><circle cx="180" cy="186" r="6"/><circle cx="213" cy="202" r="6"/><circle cx="242" cy="159" r="6"/><circle cx="277" cy="174" r="6"/><circle cx="305" cy="132" r="6"/><circle cx="341" cy="144" r="6"/><circle cx="369" cy="95" r="6"/><circle cx="402" cy="112" r="6"/><circle cx="444" cy="66" r="6"/>
+          </g>
+          <g fill="#94a3b8" font-size="11" font-family="DM Sans"><text x="48" y="312">0</text><text x="260" y="330" text-anchor="middle">FEATURE (x)</text><text x="18" y="170" transform="rotate(-90 18 170)" text-anchor="middle">TARGET (y)</text></g>
+          <rect x="315" y="22" width="145" height="32" rx="8" fill="#1e293b" stroke="#475569"/><text x="387" y="42" text-anchor="middle" fill="#7cdbb1" font-size="12" font-family="DM Sans">y = b₀ + b₁x</text>
+        </svg>
+        <div class="visual-caption"><span>Observed values</span><span><b></b> Best-fit line</span></div>
+      </div>
+      <div class="hero-bottom"><span>01 / FOUNDATIONS</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <div class="page-layout">
+      <aside class="sidebar">
+        <div class="sidebar-sticky">
+          <p class="side-kicker">ON THIS PAGE</p>
+          <nav class="toc" id="toc">
+            <a class="active" href="#overview">01 <span>Introduction</span></a>
+            <a href="#objectives">02 <span>Objectives & importance</span></a>
+            <a href="#concepts">03 <span>How it works</span></a>
+            <a href="#types">04 <span>Types & workflow</span></a>
+            <a href="#applications">05 <span>Applications</span></a>
+            <a href="#pros-cons">06 <span>Pros & limitations</span></a>
+            <a href="#python">07 <span>Python implementation</span></a>
+            <a href="#explanation">08 <span>Code explanation</span></a>
+            <a href="#example">09 <span>Sample input/output</span></a>
+            <a href="#conclusion">10 <span>Conclusion & references</span></a>
+          </nav>
+          <div class="sidebar-note"><span class="note-icon">✦</span><b>Learning tip</b><p>Understand the slope and residuals before memorising the formula.</p></div>
+        </div>
+      </aside>
+
+      <article class="article">
+        <section class="content-section" id="overview">
+          <div class="section-number">01 — THE BIG IDEA</div>
+          <h2>What is Linear Regression?</h2>
+          <p class="intro-copy">Linear regression is a <strong>supervised machine learning algorithm</strong> used to predict a continuous numerical value by modelling the relationship between one or more input variables and an output variable.</p>
+          <p>It finds a line (or, with multiple inputs, a hyperplane) that best represents the relationship between observed data points. Once the relationship is learned from historical examples, the model can estimate outcomes for new inputs.</p>
+          <div class="definition-card"><div class="definition-icon">ƒ(x)</div><div><span class="card-kicker">IN SIMPLE WORDS</span><p>Linear regression draws the best-fitting straight line through data to describe how an output tends to change when an input changes.</p></div></div>
+          <h3>A simple everyday example</h3>
+          <p>Imagine a student wants to estimate an exam score from the number of hours spent studying. Study hours are the <em>independent variable</em> (input), and the exam score is the <em>dependent variable</em> (target). Linear regression learns the trend from previous students' data.</p>
+          <div class="term-grid">
+            <div class="term-card"><span class="term-symbol">X</span><b>Independent variable</b><p>The feature used to make a prediction, such as study hours.</p></div>
+            <div class="term-card"><span class="term-symbol">Y</span><b>Dependent variable</b><p>The continuous value being predicted, such as exam score.</p></div>
+            <div class="term-card"><span class="term-symbol">ŷ</span><b>Predicted value</b><p>The model's estimated output for a given input.</p></div>
+          </div>
+        </section>
+
+        <section class="content-section" id="objectives">
+          <div class="section-number">02 — WHY IT MATTERS</div>
+          <h2>Objectives & importance</h2>
+          <p>Linear regression is often a first predictive model because it is relatively easy to understand, train and interpret. Its main objectives include:</p>
+          <div class="objective-list">
+            <div><span>01</span><section><b>Understand relationships</b><p>Measure how input variables are associated with a continuous target.</p></section></div>
+            <div><span>02</span><section><b>Make predictions</b><p>Estimate numerical outcomes for observations not used during training.</p></section></div>
+            <div><span>03</span><section><b>Explain influence</b><p>Interpret coefficients to understand the direction and size of a modelled relationship.</p></section></div>
+            <div><span>04</span><section><b>Establish a baseline</b><p>Provide a simple benchmark against which more complex models can be compared.</p></section></div>
+          </div>
+          <div class="callout"><b>Important distinction</b><p>A relationship learned by regression does not automatically prove that one variable causes another. Confounding variables, study design and domain knowledge matter.</p></div>
+        </section>
+
+        <section class="content-section" id="concepts">
+          <div class="section-number">03 — UNDER THE HOOD</div>
+          <h2>How does linear regression work?</h2>
+          <p>For simple linear regression, the model assumes that the expected target can be represented by a straight-line relationship:</p>
+          <div class="equation-card"><span class="equation-label">SIMPLE LINEAR REGRESSION</span><div class="equation">ŷ = b<sub>0</sub> + b<sub>1</sub>x</div><div class="equation-legend"><span><b>b₀</b> Intercept</span><span><b>b₁</b> Slope / coefficient</span><span><b>x</b> Input feature</span><span><b>ŷ</b> Predicted target</span></div></div>
+          <div class="concept-split">
+            <div><h3>Intercept (b₀)</h3><p>The predicted value of y when x equals zero, assuming zero is meaningful and within a sensible range.</p></div>
+            <div><h3>Slope (b₁)</h3><p>The expected change in the predicted y for a one-unit increase in x. A positive slope indicates an upward trend; a negative slope indicates a downward trend.</p></div>
+          </div>
+          <h3>The least-squares idea</h3>
+          <p>Real observations rarely fall perfectly on a straight line. The vertical difference between an observed value and its prediction is called a <strong>residual</strong>. Ordinary Least Squares (OLS) chooses coefficients that minimise the sum of squared residuals:</p>
+          <div class="equation-card equation-card-soft"><span class="equation-label">SUM OF SQUARED ERRORS (SSE)</span><div class="equation">SSE = Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</div><p>Squaring makes all contributions non-negative and gives larger errors more influence.</p></div>
+          <div class="chart-card">
+            <div class="chart-heading"><div><span class="card-kicker">INTERACTIVE EXPLORATION</span><h3>See the line respond</h3></div><span class="chart-tag">ILLUSTRATIVE DATA</span></div>
+            <p>Move the slope slider to see how the prediction line changes. The points stay fixed.</p>
+            <div class="chart-wrap"><canvas id="regressionCanvas" width="760" height="360" aria-label="Scatter plot showing sample points and a regression line"></canvas></div>
+            <div class="slider-row"><label for="slopeSlider">Slope <strong id="slopeValue">8.0</strong></label><input id="slopeSlider" type="range" min="2" max="14" step="0.5" value="8"><button class="small-button" id="resetChart">Reset</button></div>
+            <p class="chart-footnote">This is a teaching visual with a manually adjusted line, not a fitted model or a statistical result.</p>
+          </div>
+          <h3>Assumptions to check</h3>
+          <ul class="check-list">
+            <li><b>Linearity:</b> the mean relationship between predictors and target is appropriately linear.</li>
+            <li><b>Independence:</b> errors are independent, especially important for time-ordered data.</li>
+            <li><b>Constant variance:</b> residual spread is roughly constant across fitted values (homoscedasticity).</li>
+            <li><b>Residual normality:</b> residuals are approximately normal when this is needed for conventional small-sample inference.</li>
+            <li><b>Limited multicollinearity:</b> in multiple regression, predictors should not be excessively redundant.</li>
+          </ul>
+          <p class="muted">These assumptions relate to different parts of modelling and inference. Prediction can still be useful when some assumptions are imperfect, but diagnostics and validation are essential.</p>
+        </section>
+
+        <section class="content-section" id="types">
+          <div class="section-number">04 — MODEL VARIATIONS</div>
+          <h2>Types & working process</h2>
+          <div class="type-grid">
+            <div class="type-card"><span class="type-index">TYPE 01</span><h3>Simple linear regression</h3><p>Uses one independent variable to predict one continuous target.</p><div class="mini-equation">ŷ = b₀ + b₁x</div><small>Example: predict score from study hours.</small></div>
+            <div class="type-card"><span class="type-index">TYPE 02</span><h3>Multiple linear regression</h3><p>Uses two or more independent variables to predict one continuous target.</p><div class="mini-equation">ŷ = b₀ + b₁x₁ + … + bₚxₚ</div><small>Example: predict rent from area, location and rooms.</small></div>
+            <div class="type-card"><span class="type-index">RELATED APPROACH</span><h3>Polynomial regression</h3><p>Adds powers of predictors to represent a curved relationship while remaining linear in its coefficients.</p><div class="mini-equation">ŷ = b₀ + b₁x + b₂x²</div><small>Example: model a curved growth trend.</small></div>
+          </div>
+          <h3>Typical machine learning workflow</h3>
+          <div class="workflow">
+            <div><span>1</span><b>Collect data</b><small>Gather relevant observations.</small></div><i>→</i>
+            <div><span>2</span><b>Prepare data</b><small>Clean, encode and inspect.</small></div><i>→</i>
+            <div><span>3</span><b>Split data</b><small>Training and test sets.</small></div><i>→</i>
+            <div><span>4</span><b>Train model</b><small>Estimate coefficients.</small></div><i>→</i>
+            <div><span>5</span><b>Evaluate</b><small>Check errors on test data.</small></div>
+          </div>
+          <div class="callout"><b>Why split the data?</b><p>The model learns from the training set. The test set provides an estimate of performance on unseen observations. Do not use the test set repeatedly to tune the model.</p></div>
+        </section>
+
+        <section class="content-section" id="applications">
+          <div class="section-number">05 — FROM THEORY TO PRACTICE</div>
+          <h2>Real-world applications</h2>
+          <p>Linear regression is used when a numerical estimate or an interpretable relationship is useful. It is most suitable when the linear model is a reasonable approximation of the underlying pattern.</p>
+          <div class="application-grid">
+            <div class="application-card"><span>⌂</span><b>House price estimation</b><p>Estimate property prices using area, age and other features.</p></div>
+            <div class="application-card"><span>▤</span><b>Sales forecasting</b><p>Estimate sales from advertising spend, price or season-related features.</p></div>
+            <div class="application-card"><span>♡</span><b>Healthcare research</b><p>Study associations between measurable factors and outcomes such as recovery time.</p></div>
+            <div class="application-card"><span>⌁</span><b>Finance & economics</b><p>Model trends in costs, demand, income or other economic measurements.</p></div>
+            <div class="application-card"><span>◷</span><b>Operations</b><p>Estimate delivery time, energy use or production cost from relevant inputs.</p></div>
+            <div class="application-card"><span>✎</span><b>Education analytics</b><p>Explore how attendance or study time relates to assessment scores.</p></div>
+          </div>
+        </section>
+
+        <section class="content-section" id="pros-cons">
+          <div class="section-number">06 — A BALANCED VIEW</div>
+          <h2>Advantages & disadvantages</h2>
+          <div class="pros-cons">
+            <div class="pros"><h3><span>＋</span> Advantages</h3><ul><li>Simple to understand and explain.</li><li>Fast to train and computationally efficient.</li><li>Coefficients provide an interpretable summary of fitted relationships.</li><li>Useful as a baseline model.</li><li>Can work well when assumptions are reasonably satisfied.</li></ul></div>
+            <div class="cons"><h3><span>−</span> Limitations</h3><ul><li>May underfit complex non-linear patterns.</li><li>Sensitive to influential outliers.</li><li>Correlated predictors can make coefficients unstable.</li><li>Extrapolation beyond observed data can be unreliable.</li><li>Association does not establish causation.</li></ul></div>
+          </div>
+        </section>
+
+        <section class="content-section" id="python">
+          <div class="section-number">07 — BUILD A MODEL</div>
+          <h2>Python implementation</h2>
+          <p>The following complete example predicts an exam score from study hours. It uses <strong>pandas</strong> for tabular data and <strong>scikit-learn</strong> for splitting, training and evaluation. The website itself is built only with HTML, CSS and JavaScript; Python is included here as the educational model implementation.</p>
+          <div class="requirements"><b>Install the libraries</b><code>pip install pandas scikit-learn</code><button class="copy-button" data-copy="pip install pandas scikit-learn">Copy</button></div>
+          <div class="code-window">
+            <div class="code-top"><div><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><b>linear_regression.py</b></div><button class="copy-button" data-copy-target="pythonCode">Copy code</button></div>
+            <pre><code id="pythonCode"># 1. Import the required libraries
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# 2. Create a small sample dataset
+data = {
+    "study_hours": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "exam_score":  [35, 40, 50, 55, 60, 65, 70, 78, 85, 92]
+}
+df = pd.DataFrame(data)
+
+# 3. Separate input feature (X) and target (y)
+X = df[["study_hours"]]
+y = df["exam_score"]
+
+# 4. Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 5. Create and train the linear regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# 6. Predict scores for the test set
+y_pred = model.predict(X_test)
+
+# 7. Evaluate the model
+mae = mean_absolute_error(y_test, y_pred)
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print("Intercept:", round(model.intercept_, 2))
+print("Coefficient:", round(model.coef_[0], 2))
+print("Actual scores:", list(y_test))
+print("Predicted scores:", [round(v, 2) for v in y_pred])
+print("MAE:", round(mae, 2))
+print("MSE:", round(mse, 2))
+print("R-squared:", round(r2, 3))
+
+# 8. Predict for a new student's study hours
+new_student = pd.DataFrame({"study_hours": [7.5]})
+predicted_score = model.predict(new_student)
+print("Predicted score for 7.5 hours:",
+      round(predicted_score[0], 2))</code></pre>
+          </div>
+          <div class="callout"><b>Reproducibility note</b><p><code>random_state=42</code> makes the train/test split repeatable. Because this is a very small illustrative dataset, its test metrics are not evidence of real-world predictive performance.</p></div>
+        </section>
+
+        <section class="content-section" id="explanation">
+          <div class="section-number">08 — UNDERSTAND THE CODE</div>
+          <h2>Line-by-line explanation</h2>
+          <div class="explanation-list">
+            <div><code>import pandas as pd</code><p>Imports pandas, which is used to create and manipulate the dataset as a DataFrame.</p></div>
+            <div><code>train_test_split</code><p>Splits observations into training and testing subsets so evaluation uses data held out from fitting.</p></div>
+            <div><code>LinearRegression()</code><p>Creates an ordinary least-squares linear regression estimator from scikit-learn.</p></div>
+            <div><code>mean_absolute_error, mean_squared_error, r2_score</code><p>Imports metrics that summarise prediction error and goodness of fit.</p></div>
+            <div><code>pd.DataFrame(data)</code><p>Converts the Python dictionary into a table with one feature column and one target column.</p></div>
+            <div><code>X = df[["study_hours"]]</code><p>Selects the input feature. The double brackets preserve the two-dimensional shape expected by scikit-learn.</p></div>
+            <div><code>y = df["exam_score"]</code><p>Selects the target as a one-dimensional Series.</p></div>
+            <div><code>train_test_split(...)</code><p>Reserves 20% of the observations for testing. The remaining 80% are used to fit the model.</p></div>
+            <div><code>model.fit(X_train, y_train)</code><p>Estimates the intercept and coefficient by minimising squared training residuals.</p></div>
+            <div><code>model.predict(X_test)</code><p>Uses the fitted equation to estimate target values for held-out feature rows.</p></div>
+            <div><code>MAE, MSE and R²</code><p>MAE is average absolute error in score points; MSE is average squared error in squared points; R² compares the model with predicting the test-set mean.</p></div>
+            <div><code>model.predict(new_student)</code><p>Predicts a score for a new input of 7.5 study hours. The input is a DataFrame with the same feature name used during training.</p></div>
+          </div>
+          <div class="metric-grid"><div><b>MAE</b><strong>Lower is better</strong><p>Average absolute prediction error, in target units.</p></div><div><b>MSE</b><strong>Lower is better</strong><p>Average squared error; penalises large errors more.</p></div><div><b>R²</b><strong>Context matters</strong><p>1 is perfect; 0 matches the mean baseline on the evaluated data. It can be negative.</p></div></div>
+        </section>
+
+        <section class="content-section" id="example">
+          <div class="section-number">09 — CHECK THE RESULT</div>
+          <h2>Sample input & output</h2>
+          <p>Example input data used by the program:</p>
+          <div class="data-table-wrap"><table><thead><tr><th>Study hours (X)</th><th>Exam score (y)</th></tr></thead><tbody><tr><td>1</td><td>35</td></tr><tr><td>2</td><td>40</td></tr><tr><td>3</td><td>50</td></tr><tr><td>4</td><td>55</td></tr><tr><td>5</td><td>60</td></tr><tr><td>6</td><td>65</td></tr><tr><td>7</td><td>70</td></tr><tr><td>8</td><td>78</td></tr><tr><td>9</td><td>85</td></tr><tr><td>10</td><td>92</td></tr></tbody></table></div>
+          <p>Run the script to obtain the exact output for the installed scikit-learn version. The following is the expected output format; values are produced by the train/test split and model fit, so use your terminal output as the authoritative result.</p>
+          <div class="terminal"><div class="terminal-title"><span></span><span></span><span></span> TERMINAL — SAMPLE FORMAT</div><pre>Intercept: &lt;calculated value&gt;
+Coefficient: &lt;calculated value&gt;
+Actual scores: [&lt;test values&gt;]
+Predicted scores: [&lt;model predictions&gt;]
+MAE: &lt;calculated value&gt;
+MSE: &lt;calculated value&gt;
+R-squared: &lt;calculated value&gt;
+Predicted score for 7.5 hours: &lt;calculated value&gt;</pre></div>
+          <div class="callout"><b>How to interpret a prediction</b><p>If the model predicts 74 for a student who studies 7.5 hours, that is an estimate based on the pattern in this small dataset — not a guarantee. The model should not be used to judge an individual student without a suitable, representative dataset and careful validation.</p></div>
+        </section>
+
+        <section class="content-section" id="conclusion">
+          <div class="section-number">10 — KEY TAKEAWAYS</div>
+          <h2>Conclusion</h2>
+          <p>Linear regression is a foundational supervised learning technique for modelling and predicting continuous numerical outcomes. It estimates a linear relationship between input features and a target, commonly using the least-squares method. Its simplicity and interpretability make it valuable for learning, baseline modelling and many practical analytical tasks.</p>
+          <p>However, a reliable model requires appropriate data, sensible feature selection, validation and residual diagnostics. A good data scientist does not only fit a line — they also question whether the line is appropriate, how well it generalises and what its limitations mean.</p>
+          <div class="takeaway"><span>THE CORE IDEA</span><b>Fit thoughtfully. Evaluate honestly. Interpret responsibly.</b></div>
+          <h3>References & further reading</h3>
+          <ol class="references">
+            <li>Scikit-learn developers. <em>Linear Models — Ordinary Least Squares.</em> <a href="https://scikit-learn.org/stable/modules/linear_model.html" target="_blank" rel="noopener">scikit-learn documentation ↗</a></li>
+            <li>Scikit-learn developers. <em>LinearRegression API reference.</em> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html" target="_blank" rel="noopener">API documentation ↗</a></li>
+            <li>James, G., Witten, D., Hastie, T., Tibshirani, R. & Taylor, J. <em>An Introduction to Statistical Learning.</em> <a href="https://www.statlearning.com/" target="_blank" rel="noopener">Free online textbook ↗</a></li>
+            <li>NIST/SEMATECH. <em>e-Handbook of Statistical Methods: Linear Least Squares Regression.</em> <a href="https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm" target="_blank" rel="noopener">NIST handbook ↗</a></li>
+            <li>Hastie, T., Tibshirani, R. & Friedman, J. <em>The Elements of Statistical Learning.</em> <a href="https://hastie.su.domains/ElemStatLearn/" target="_blank" rel="noopener">Book resources ↗</a></li>
+          </ol>
+          <div class="end-card"><div><span class="card-kicker">YOU'VE REACHED THE END</span><h3>One model. Many possibilities.</h3><p>Keep experimenting with data, assumptions and evaluation.</p></div><a class="btn btn-primary" href="#home">Back to top ↑</a></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">DS</span><span>Data Science <b>Learning Hub</b></span></a><p>Educational resource · Linear Regression · TY B.Sc. Data Science</p><a href="#home">Back to top ↑</a></footer>
+  <script>
+// Navigation, active table-of-contents state, copy controls and regression illustration.
+(() => {
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  menuToggle?.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? '×' : '☰';
+  });
+  mainNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    if (menuToggle) menuToggle.textContent = '☰';
+  }));
+
+  const sections = [...document.querySelectorAll('.content-section')];
+  const tocLinks = [...document.querySelectorAll('#toc a')];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    sections.forEach(section => observer.observe(section));
+  }
+
+  async function copyText(text, button) {
+    try {
+      await navigator.clipboard.writeText(text);
+      const old = button.textContent;
+      button.textContent = 'Copied!';
+      setTimeout(() => button.textContent = old, 1400);
+    } catch {
+      button.textContent = 'Select and copy';
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => copyText(button.dataset.copy, button)));
+  document.querySelectorAll('[data-copy-target]').forEach(button => button.addEventListener('click', () => {
+    const target = document.getElementById(button.dataset.copyTarget);
+    if (target) copyText(target.textContent, button);
+  }));
+
+  // A small teaching illustration: fixed points and a user-adjustable line.
+  const canvas = document.getElementById('regressionCanvas');
+  const slider = document.getElementById('slopeSlider');
+  const slopeValue = document.getElementById('slopeValue');
+  const reset = document.getElementById('resetChart');
+  if (canvas && slider) {
+    const ctx = canvas.getContext('2d');
+    const points = [[1,18],[1.7,22],[2.2,20],[2.8,31],[3.4,29],[4.1,37],[4.8,36],[5.4,43],[6.1,45],[6.8,51],[7.5,49],[8.2,58],[8.9,62]];
+    const draw = () => {
+      const w = canvas.width, h = canvas.height;
+      const left = 52, right = 24, top = 24, bottom = 48;
+      const pw = w-left-right, ph = h-top-bottom;
+      const x = v => left + (v/10)*pw;
+      const y = v => top + ph - (v/80)*ph;
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = '#111c2c'; ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle = '#293b52'; ctx.lineWidth = 1;
+      ctx.font = '12px DM Sans, sans-serif'; ctx.fillStyle = '#8496ad';
+      for(let i=0;i<=8;i+=2){ctx.beginPath();ctx.moveTo(left,y(i*10));ctx.lineTo(w-right,y(i*10));ctx.stroke();ctx.fillText(String(i*10),12,y(i*10)+4);}
+      for(let i=0;i<=10;i+=2){ctx.beginPath();ctx.moveTo(x(i),top);ctx.lineTo(x(i),h-bottom);ctx.stroke();ctx.fillText(String(i),x(i)-4,h-19);}
+      ctx.strokeStyle='#8496ad';ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,h-bottom);ctx.lineTo(w-right,h-bottom);ctx.stroke();
+      const slope = Number(slider.value), intercept = 12;
+      ctx.beginPath();ctx.strokeStyle='#7cdbb1';ctx.lineWidth=3;
+      ctx.moveTo(x(0),y(intercept));ctx.lineTo(x(10),y(intercept+slope*10));ctx.stroke();
+      points.forEach(([px,py])=>{ctx.beginPath();ctx.arc(x(px),y(py),5.5,0,Math.PI*2);ctx.fillStyle='#9db7ff';ctx.fill();ctx.strokeStyle='#111c2c';ctx.lineWidth=2;ctx.stroke();});
+      ctx.fillStyle='#aab8cb';ctx.font='11px DM Sans, sans-serif';ctx.fillText('Study hours (x)',w/2-40,h-3);
+      ctx.save();ctx.translate(15,h/2+35);ctx.rotate(-Math.PI/2);ctx.fillText('Illustrative score (y)',0,0);ctx.restore();
+      slopeValue.textContent = slope.toFixed(1);
+    };
+    slider.addEventListener('input', draw);
+    reset?.addEventListener('click',()=>{slider.value='8';draw();});
+    draw();
+  }
+})();
+</script>
+</body>
+</html>
